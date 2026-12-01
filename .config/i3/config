@@ -55,6 +55,7 @@ bindsym $mod+Shift+w exec --no-startup-id ~/.local/bin/wallpaper
 # Layout de teclado (gerenciado pelo ibus: xkb:us::eng / xkb:br::por)
 exec --no-startup-id ibus-daemon -drx --replace
 bindsym Control+space exec --no-startup-id ~/.config/i3/toggle-keyboard-layout.sh
+bindsym $mod+Shift+m exec --no-startup-id ~/.config/i3/toggle-internal-keyboard.sh
 
 # Volume
 bindsym XF86AudioRaiseVolume exec --no-startup-id {{VOLUME_UP}}
@@ -164,6 +165,11 @@ for_window [class="copyq"] floating enable, resize set 640 480, move position ce
 for_window [class="(?i)^pavucontrol$"] floating enable, move position center
 for_window [class="(?i)^org\.gnome\.Settings$"] floating enable, resize set 960 680, move position center
 
+# Cloudflare WARP: no i3 o warp-taskbar esconde e reexibe a própria janela a cada
+# atualização de status. no_focus evita que a reexibição roube o foco; a janela continua
+# abrindo normalmente pelo ícone da bandeja.
+no_focus [class="^Warp-taskbar$"]
+
 # Terminais flutuantes e centralizados no monitor atual.
 for_window [class="(?i)^(kitty|xterm|gnome-terminal|org\.gnome\.Terminal)$"] floating enable, move position center
 
@@ -181,4 +187,6 @@ include ~/.config/i3/theme-current.conf
 
 bar {
     mode invisible
+    # O i3bar escondido ainda reivindicaria a bandeja e a Polybar (que a exibe) ficaria esperando.
+    tray_output none
 }
